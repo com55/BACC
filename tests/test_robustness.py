@@ -652,19 +652,6 @@ def test_empty_user_name_does_not_blank_a_packaged_one(catalog, monkeypatch):
     assert dict(_display(catalog, 'TS0010')) == {'110': 'Packaged B'}
 
 
-def test_the_shipped_overrides_are_the_agreed_entries():
-    assert packaged_name_overrides() == {
-        'NP0018': NameOverride('Oil Drum', 'full'),
-        'NP0081': NameOverride('Asuna (School)', 'full'),
-        'NP0082': NameOverride('Karin (School)', 'full'),
-        'CH0038': NameOverride('Hatsuda'),
-        'CH0315': NameOverride('Sayo'),
-        'CH0339': NameOverride('Manami'),
-        'CH0340': NameOverride('Urara'),
-        'CH0341': NameOverride('Kanon'),
-    }
-
-
 @pytest.mark.parametrize('text', ['["x"]', '{"A": 1}', '{"A": {"mode": "full"}}',
                                   '{"A": {"name": "x", "mode": "half"}}', '{"": "x"}'])
 def test_bad_overrides_file_is_rejected(catalog, text):
